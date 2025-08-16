@@ -159,6 +159,20 @@
         </dependency>
     </dependencies>
 
+    <build>
+        <plugins>
+            <plugin>
+                <artifactId>maven-toolchains-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>toolchain</id>
+                        <goals><goal>toolchain</goal></goals>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+
     <profiles>
 
         <!-- Enterprise profile, manually activated, automatically adds support for Enterprise edition development (dependencies) -->

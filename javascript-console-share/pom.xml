@@ -84,6 +84,15 @@
                 <groupId>net.alchim31.maven</groupId>
                 <artifactId>yuicompressor-maven-plugin</artifactId>
             </plugin>
+            <plugin>
+                <artifactId>maven-toolchains-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>toolchain</id>
+                        <goals><goal>toolchain</goal></goals>
+                    </execution>
+                </executions>
+            </plugin>
 
         </plugins>
     </build>
