@@ -1,110 +1,111 @@
-Javascript Console Admin Console component for Alfresco 4.x-5.1
-===============================================================
-[![Build Status](https://travis-ci.org/share-extras/js-console.svg?branch=master)](https://travis-ci.org/share-extras/js-console)
+# Javascript Console Admin Console component for Alfresco v4.x &mdash; v25.x
 
-Author: Florian Maul (fme AG)  
+Author: Florian Maul (fme AG)
 
-This project contains a Javascript Console component for the Alfresco Share's
-Administration Console, that enables the execution of arbitrary javascript code
-in the repository.
+This project contains a Javascript Console component for the Alfresco Share's Administration Console, that enables the execution of arbitrary javascript code in the repository.
 
+## Fork
 
-Usage
---------
+This is a fork of the original project.  It was forked because the original project appears to be dormant.  Yet is is a very important module within the Alfresco ecosystem.
+
+The module worked from v4.x through v6.x without issue.  Updates from Axel Faust brought v7.x support.  This fork aims to include v25.x+ support.  All while not breaking the v4.x compatibility.
+
+## Usage
+
 Add the dependencies to the Alfresco repository and share POM files of your WAR projects.
 
 For the Repository
 
-    <dependencies>
-      ...
-      <dependency>
-        <groupId>de.fmaul</groupId>
-        <artifactId>javascript-console-repo</artifactId>
-        <version>0.6</version>
-        <type>amp</type>
-      </dependency>
-      ...
-    </dependencies>
+```xml
+<dependencies>
+  ...
+  <dependency>
+    <groupId>de.fmaul</groupId>
+    <artifactId>javascript-console-repo</artifactId>
+    <version>0.6</version>
+    <type>amp</type>
+  </dependency>
+  ...
+</dependencies>
 
-    <overlays>
-      ...
-      <overlay>
-        <groupId>de.fmaul</groupId>
-        <artifactId>javascript-console-repo</artifactId>
-        <type>amp</type>
-      </overlay>
-      ...
-    </overlays>
+<overlays>
+  ...
+  <overlay>
+    <groupId>de.fmaul</groupId>
+    <artifactId>javascript-console-repo</artifactId>
+    <type>amp</type>
+  </overlay>
+  ...
+</overlays>
+```
 
 For Share
 
-    <dependencies>
-      ...
-      <dependency>
-        <groupId>de.fmaul</groupId>
-        <artifactId>javascript-console-share</artifactId>
-        <version>0.6</version>
-        <type>amp</type>
-      </dependency>
-      ...
-    </dependencies>
+```xml
+<dependencies>
+  ...
+  <dependency>
+    <groupId>de.fmaul</groupId>
+    <artifactId>javascript-console-share</artifactId>
+    <version>0.6</version>
+    <type>amp</type>
+  </dependency>
+  ...
+</dependencies>
 
-    <overlays>
-      ...
-      <overlay>
-        <groupId>de.fmaul</groupId>
-        <artifactId>javascript-console-share</artifactId>
-        <type>amp</type>
-      </overlay>
-      ...
-    </overlays>
+<overlays>
+  ...
+  <overlay>
+    <groupId>de.fmaul</groupId>
+    <artifactId>javascript-console-share</artifactId>
+    <type>amp</type>
+  </overlay>
+  ...
+</overlays>
+```
 
-Watch the video
---------
+## Watch the video
 
-https://www.youtube.com/watch?v=c3JIeVY8Nnk
+<video src="https://www.youtube.com/watch?v=c3JIeVY8Nnk" controls preload style="max-width:720px; width:100%"></video>
 
-New Features
---------
+## Features
 
 + autocomplete with tern.js
 
 + new json output view for validation and formatting json from the freemarker template processing
-![JSONView](https://raw.github.com/jgoldhammer/js-console/master/javascript-console-share/screenshots/json_output_view.png)
+![JSONView](https://raw.github.com/share-extras/js-console/master/javascript-console-share/screenshots/json_output_view.png)
 
 + JSHint integration in javascript editor- it validates input on the fly and integrates the alfresco root objects like search, node...
-![JSHINT](https://raw.github.com/jgoldhammer/js-console/master/javascript-console-share/screenshots/jshint_live_integration.png)
+![JSHINT](https://raw.github.com/share-extras/js-console/master/javascript-console-share/screenshots/jshint_live_integration.png)
 
 + performance statistics - displays overall time, time for javascript and freemarker processing, time for network and time for rest of the server side processing
-![PERFORMANCE](https://raw.github.com/jgoldhammer/js-console/master/javascript-console-share/screenshots/performance_stats.png)
+![PERFORMANCE](https://raw.github.com/share-extras/js-console/master/javascript-console-share/screenshots/performance_stats.png)
 
 + Editor Theming - allows you to theme the javascript and freemarker codemirror editor
-![Editor themes](https://raw.github.com/jgoldhammer/js-console/master/javascript-console-share/screenshots/editor_themes.png)
+![Editor themes](https://raw.github.com/share-extras/js-console/master/javascript-console-share/screenshots/editor_themes.png)
 
 + better error marking of server runtime errors in the editors
-![Error](https://raw.github.com/jgoldhammer/js-console/master/javascript-console-share/screenshots/js_error_detection_and_marking.png)
+![Error](https://raw.github.com/share-extras/js-console/master/javascript-console-share/screenshots/js_error_detection_and_marking.png)
 
 + update codemirror to version 3 and enabling many codemirror addons(activeline, hightlight selection, new autocomplete module)
 
-
-Installation
-------------
+## Installation
 
 The component has been developed to install on top of an existing Alfresco
 4.0, 4.1, 4.2 or 5.0 installation. The `javascript-console-repo-<version>.amp` or
 `javascript-console-share-<version>.amp` needs to be installed into the Alfresco
 Repository / Share webapp using the Alfresco Module Management Tool:
 
-    java -jar alfresco-mmt.jar install javascript-console-repo-<version>.amp /path/to/alfresco.war
-    java -jar alfresco-mmt.jar install javascript-console-share-<version>.amp /path/to/share.war
+```bash
+java -jar alfresco-mmt.jar install javascript-console-repo-<version>.amp /path/to/alfresco.war
+java -jar alfresco-mmt.jar install javascript-console-share-<version>.amp /path/to/share.war
+```
 
 You can also use the Alfresco Maven SDK to install or overlay the AMP during the build of a
 Repository / Share WAR project. See https://artifacts.alfresco.com/nexus/content/repositories/alfresco-docs/alfresco-lifecycle-aggregator/latest/plugins/alfresco-maven-plugin/advanced-usage.html
 for details.
 
-
-Building
---------
+## Building
 
 To build the module and its AMP / JAR files, run the following command from the base
 project directory:
@@ -121,11 +122,11 @@ running on Java 6 you need to have a Java 6 JDK available. Either make sure that
 as the default Java environment (`PATH` / `JAVA_HOME` environment variable) or run the build with the
 following command from the base project directory:
 
-    mvn install -P Java6-crossCompile -Djdk6.executable=/path/to/javac
+```bash
+mvn install -P Java6-crossCompile -Djdk6.executable=/path/to/javac
+```
 
-
-Using the component
--------------------
+## Using the component
 
 - Log in to Alfresco Share and navigate to an Administration page such as Users
   or Groups
